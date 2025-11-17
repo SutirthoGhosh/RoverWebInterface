@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Rover Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>ROVER</h1>
+    <p class="sub">Local-farm dashboard · Press & hold WASD to drive</p>
+    <div id="status" class="status">Connecting…</div>
+  </header>
+
+  <main class="main-grid">
+
+    <!-- Sensors Panel -->
+    <section class="panel sensors">
+      <h2>Sensors</h2>
+      <div class="cards">
+        <div class="card big">
+          <div class="label">Temperature</div>
+          <div id="temperature" class="bigval">-- °C</div>
+          <div class="note">DHT11</div>
+        </div>
+        <div class="card big">
+          <div class="label">Humidity</div>
+          <div id="humidity" class="bigval">-- %</div>
+          <div class="note">DHT11</div>
+        </div>
+        <div class="card">
+          <div class="label">Gas (MQ-2)</div>
+          <div id="mq2" class="val">-- ppm</div>
+          <div class="note">approx.</div>
+        </div>
+        <div class="card">
+          <div class="label">Soil (raw)</div>
+          <div id="soil" class="val">--</div>
+          <div class="note">higher = wetter</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Panel -->
+    <section class="panel controls">
+      <h2>Controls</h2>
+      <div class="pad">
+        <div class="row"><button class="btn big" data-key="w">Forward</button></div>
+        <div class="row mid">
+          <button class="btn" data-key="a">Left</button>
+          <button class="btn" data-key="s">Backward</button>
+          <button class="btn" data-key="d">Right</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="estop" class="estop">EMERGENCY STOP</button>
+        <div class="hint">Hold key / press and hold button to move. Release to stop.</div>
+      </div>
+    </section>
+
+    <!-- Logs Panel -->
+    <section class="panel logs">
+      <h2>Messages</h2>
+      <div id="messages" class="messages"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">Raspberry Pi 4B · Rover AP mode</footer>
+</div>
+
+<!-- Socket.IO (required) -->
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>

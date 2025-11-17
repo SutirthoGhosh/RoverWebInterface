@@ -1,0 +1,66 @@
+/* DARK, CLEAN, MODERN ROVER UI ------------------------------ */
+
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --accent: #2d8cff;
+  --accent-soft: #1f6fd6;
+  --danger: #ff3b30;
+  --muted: #8b98a5;
+  --border: #222831;
+  --text: #e6e6e6;
+  --text-strong: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, Roboto, Arial; background: var(--bg); color: var(--text); }
+
+.wrap { max-width: 1050px; margin: 0 auto; padding: 16px; }
+
+/* TOP HEADER ------------------------------------------------ */
+.top { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-bottom: 12px; }
+.top h1 { margin: 0; font-size: 26px; font-weight: 700; color: var(--text-strong); }
+.sub { margin: 0; font-size: 14px; color: var(--muted); }
+.status { margin-top: 4px; padding: 6px 12px; background: #1b1f27; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+
+/* GRID ------------------------------------------------------ */
+.main-grid { display: grid; grid-template-columns: 1fr 330px; gap: 16px; margin-top: 16px; }
+
+/* PANELS ---------------------------------------------------- */
+.panel { background: var(--card); border-radius: 12px; padding: 14px; border: 1px solid var(--border); }
+.panel h2 { margin: 0 0 12px 0; font-size: 18px; color: var(--text-strong); }
+
+/* SENSOR GRID ---------------------------------------------- */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { padding: 12px; background: #1c222b; border-radius: 10px; border: 1px solid #222831; }
+.card.big { text-align: center; }
+.label { font-size: 13px; color: var(--muted); }
+.bigval { font-size: 32px; font-weight: 700; margin-top: 6px; color: var(--text-strong); }
+.val { font-size: 20px; font-weight: 600; margin-top: 4px; }
+.note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* CONTROLS (WASD JOYSTICK) -------------------------------- */
+.controls .pad { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 6px; width: 100%; }
+.row { display: flex; gap: 12px; }
+.btn {
+  min-width: 70px; min-height: 60px; background: #1f2630; color: var(--text); border: 1px solid #2a3442;
+  border-radius: 10px; font-weight: 700; font-size: 18px; transition: 0.15s;
+}
+.btn.big { min-width: 150px; }
+.btn:active, .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); transform: scale(0.97); }
+
+/* ACTIONS -------------------------------------------------- */
+.actions { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.estop { background: var(--danger); color: #fff; padding: 12px; font-size: 16px; font-weight: 900; border: none; border-radius: 10px; transition: 0.12s; }
+.estop:active { transform: scale(0.98); }
+.hint { font-size: 13px; color: var(--muted); }
+
+/* MESSAGES ------------------------------------------------- */
+.messages { max-height: 300px; overflow-y: auto; padding: 8px; background: #1b212c; border-radius: 10px; border: 1px solid #222831; }
+.messages div { padding: 6px; border-bottom: 1px solid #262d35; font-size: 13px; }
+
+/* FOOTER --------------------------------------------------- */
+.foot { margin-top: 20px; padding-top: 10px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* MOBILE --------------------------------------------------- */
+@media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
